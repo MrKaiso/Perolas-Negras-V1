@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pérolas Negras — Lore Oficial</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --pearl: #d4c9b8;
+    --pearl-bright: #f0e8d8;
+    --gold: #c9a84c;
+    --gold-dim: #7a6330;
+    --sculk-glow: rgba(0,255,136,0.7);
+    --muted: #5a5460;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--ink);
+    color: var(--pearl);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.35;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes pulse-line {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.8; }
+  }
+  @keyframes fade-bob {
+    0%, 100% { opacity: 0.3; transform: translateX(-50%) translateY(0); }
+    50% { opacity: 0.6; transform: translateX(-50%) translateY(7px); }
+  }
+  @keyframes reveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes sculk-pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(0,255,136,0.05); }
+    50% { box-shadow: 0 0 40px rgba(0,255,136,0.12); }
+  }
+
+  .fade-in { opacity: 0; transform: translateY(18px); animation: reveal 0.8s ease forwards; }
+  .d1 { animation-delay: 0.1s; }
+  .d2 { animation-delay: 0.25s; }
+  .d3 { animation-delay: 0.4s; }
+  .d4 { animation-delay: 0.55s; }
+
+  .emblem { animation: float 6s ease-in-out infinite; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse 80% 60% at 50% 30%, #1a1228 0%, var(--ink) 70%);
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  .hero-line {
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 1px; height: 90px;
+    background: linear-gradient(180deg, transparent, var(--gold-dim), transparent);
+    animation: pulse-line 3s ease-in-out infinite;
+  }
+
+  .hero-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(201,168,76,0.05) 0%, transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(0,255,136,0.03) 0%, transparent 35%),
+      radial-gradient(circle at 50% 10%, rgba(122,28,28,0.07) 0%, transparent 30%);
+  }
+
+  .hero-ocean {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 38%;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 0%, #061320 40%, #03090f 100%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.55em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--pearl-bright);
+    text-shadow: 0 0 80px rgba(201,168,76,0.25), 0 2px 4px rgba(0,0,0,0.8);
+    margin-bottom: 0.3em;
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+    text-shadow: 0 0 40px rgba(201,168,76,0.6), 0 0 80px rgba(201,168,76,0.2);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.7rem, 2vw, 0.9rem);
+    letter-spacing: 0.35em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-tagline {
+    max-width: 600px;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: rgba(212,201,184,0.72);
+    border-left: 2px solid var(--gold-dim);
+    padding-left: 1.5rem;
+    text-align: left;
+    margin: 0 auto 3.5rem;
+    line-height: 1.8;
+  }
+
+  .divider-gold {
+    width: 180px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    animation: fade-bob 2.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .scroll-hint span {
+    font-family: 'Cinzel', serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .scroll-hint::after {
+    content: '↓';
+    color: var(--gold);
+    font-size: 1rem;
+  }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+
+  section {
+    padding: 5rem 0;
+    border-bottom: 1px solid rgba(90,84,96,0.18);
+  }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.5em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold-dim), transparent);
+  }
+
+  h2 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+    font-weight: 700;
+    color: var(--pearl-bright);
+    margin-bottom: 1.8rem;
+    line-height: 1.2;
+  }
+
+  h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 0.7rem;
+    letter-spacing: 0.04em;
+  }
+
+  p { color: rgba(212,201,184,0.83); margin-bottom: 1.2rem; line-height: 1.8; }
+  p:last-child { margin-bottom: 0; }
+  em { color: var(--pearl-bright); font-style: italic; }
+  strong { color: var(--gold); font-weight: 600; }
+
+  /* ── ORIGIN BOX ── */
+  .origin-box {
+    background: linear-gradient(135deg, rgba(13,31,60,0.55), rgba(14,14,26,0.8));
+    border: 1px solid rgba(201,168,76,0.18);
+    border-left: 3px solid var(--gold-dim);
+    padding: 2rem 2.5rem;
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .origin-box::before {
+    content: '"';
+    position: absolute;
+    top: -1.5rem; left: 0.8rem;
+    font-family: Georgia;
+    font-size: 7rem;
+    color: rgba(201,168,76,0.06);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .origin-box p {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--pearl);
+    line-height: 1.85;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── QUOTE BOX ── */
+  .quote-box {
+    background: rgba(8,8,15,0.6);
+    border: 1px solid rgba(90,84,96,0.2);
+    border-left: 3px solid var(--gold-dim);
+    padding: 1.8rem 2rem;
+    margin: 2rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-box::before {
+    content: '"';
+    position: absolute;
+    top: -1.5rem; left: 1rem;
+    font-family: Georgia;
+    font-size: 7rem;
+    color: rgba(201,168,76,0.05);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  .quote-box p {
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--pearl);
+    line-height: 1.8;
+    margin: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── FLAG BOX ── */
+  .flag-box {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    margin: 2rem 0;
+  }
+  .flag-visual {
+    aspect-ratio: 3/2;
+    background: #050508;
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .flag-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.07), transparent 70%);
+    pointer-events: none;
+  }
+
+  /* ── CAPITÃO ── */
+  .captain-header {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 2rem;
+    align-items: start;
+    margin-bottom: 2rem;
+  }
+  .captain-icon {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #0d1828, #080810);
+    border: 1px solid rgba(74,106,122,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.8rem;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .captain-icon::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 1px solid rgba(74,106,122,0.2);
+  }
+  .captain-name {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.1rem;
+    color: var(--pearl-bright);
+    margin-bottom: 0.2rem;
+  }
+  .captain-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .captain-quote {
+    font-style: italic;
+    color: rgba(212,201,184,0.55);
+    font-size: 0.95rem;
+    border-left: 2px solid rgba(201,168,76,0.2);
+    padding-left: 1rem;
+    margin: 0;
+  }
+  .motivation-box {
+    background: rgba(201,168,76,0.04);
+    border: 1px solid rgba(201,168,76,0.12);
+    padding: 0.8rem 1.2rem;
+    font-size: 0.9rem;
+    color: rgba(201,168,76,0.8);
+    margin-top: 1.5rem;
+  }
+  .motivation-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  /* ── MEMBER CARDS ── */
+  .members-grid { display: grid; gap: 1.8rem; margin-top: 2.5rem; }
+
+  .member-card {
+    background: linear-gradient(135deg, rgba(10,10,15,0.95), rgba(14,14,26,0.8));
+    border: 1px solid rgba(90,84,96,0.25);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    opacity: 0.4;
+  }
+  .member-card-inner {
+    padding: 1.8rem;
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .member-accent { height: 3px; background: linear-gradient(90deg, rgba(74,138,154,0.4), transparent); }
+  .member-icon {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #0d1520, #0a0a0f);
+    border: 1px dashed rgba(90,84,96,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem;
+    flex-shrink: 0;
+  }
+  .member-role {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.35em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .member-placeholder {
+    font-style: italic;
+    color: rgba(212,201,184,0.35);
+    font-size: 0.9rem;
+    margin: 0;
+  }
+
+  /* ── SCULK SECTION ── */
+  .sculk-band {
+    background: linear-gradient(180deg, var(--ink), #0d2219 50%, var(--ink));
+    padding: 5rem 2rem;
+  }
+  .sculk-box {
+    border: 1px solid rgba(0,255,136,0.12);
+    background: rgba(0,16,10,0.7);
+    padding: 2.2rem;
+    margin-top: 2rem;
+    position: relative;
+    overflow: hidden;
+    animation: sculk-pulse 4s ease-in-out infinite;
+  }
+  .sculk-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(0,255,136,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .sculk-box p {
+    color: rgba(180,230,200,0.8);
+    margin: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .sculk-text { color: rgba(0,255,136,0.7); text-shadow: 0 0 20px rgba(0,255,136,0.3); }
+
+  .sculk-tip {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    background: rgba(0,255,136,0.03);
+    border-left: 3px solid rgba(0,255,136,0.25);
+    padding: 1.5rem;
+    margin: 1.8rem 0;
+  }
+  .sculk-tip-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .sculk-tip p { color: rgba(180,230,200,0.72); font-size: 0.95rem; margin: 0; }
+  .sculk-tip-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(0,255,136,0.65);
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  /* ── CODE LIST ── */
+  .code-list { margin-top: 2rem; }
+  .code-item {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1.5rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid rgba(90,84,96,0.12);
+    align-items: start;
+  }
+  .code-numeral {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: var(--gold-dim);
+    text-align: right;
+    padding-top: 0.1rem;
+  }
+  .code-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    color: var(--pearl-bright);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.02em;
+  }
+  .code-desc { font-size: 0.9rem; color: rgba(212,201,184,0.6); margin: 0; line-height: 1.7; }
+
+  /* ── REPUTAÇÃO ── */
+  .rep-item { margin-bottom: 2rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 3.5rem 2rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: var(--muted);
+    text-transform: uppercase;
+    border-top: 1px solid rgba(90,84,96,0.18);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .flag-box { grid-template-columns: 1fr; }
+    .captain-header { grid-template-columns: 1fr; }
+    .member-card-inner { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-line"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-ocean"></div>
+
+  <p class="hero-eyebrow fade-in">Lore Oficial · Facção</p>
+  <div class="emblem fade-in d1" style="font-size:4.5rem;margin-bottom:1.2rem;filter:drop-shadow(0 0 30px rgba(201,168,76,0.4))">🏴</div>
+  <h1 class="fade-in d2">Pérolas<br><span>Negras</span></h1>
+  <p class="hero-subtitle fade-in d3">Piratas · Mercenários · Libertadores</p>
+  <blockquote class="hero-tagline fade-in d4">
+    "Não somos heróis. Heróis morrem esperando que o mundo mude. Nós fazemos o mundo mudar, ou o afundamos tentando."
+  </blockquote>
+  <div class="divider-gold"></div>
+  <div class="scroll-hint"><span>Navegar</span></div>
+</div>
+
+<!-- ══ CONTEÚDO ══ -->
+<div class="page">
+
+  <!-- I — ORIGEM -->
+  <section>
+    <p class="section-label">I · Origem</p>
+    <h2>A Tempestade que os Criou</h2>
+
+    <p>As <strong>Pérolas Negras</strong> não nasceram de um plano ou de um manifesto. Nasceram numa noite de sangue, fumaça e desespero, a <em>Noite do Véu Verde</em>, como os sobreviventes a chamam. Foi quando o <strong>Sculk</strong> devorou o porto de Marevon, a maior cidade mercante do arquipélago, em questão de horas.</p>
+
+    <p>Kael Blackwater estava ancorado fora do porto naquela noite. Quando o amanhecer chegou e ele aproximou o Black Laboon da costa, o que encontrou não era mais uma cidade. Era silêncio verde. E no meio desse silêncio, boiando na água suja entre os destroços, estava um chapéu de tubarão que ele reconheceu imediatamente.</p>
+
+    <div class="origin-box">
+      <p>O nome veio de uma velha crença marítima: pérolas negras só se formam no fundo mais escuro do oceano, onde nenhuma luz chega e a pressão seria suficiente para esmagar qualquer outra coisa. São imperfeitas, irregulares. Mas são as mais raras e as mais duradouras. Kael disse: <em>"É o que somos. O que o fundo do mundo cuspiu fora."</em></p>
+    </div>
+
+    <p>Nos meses que se seguiram, o grupo foi tomando forma. Alguns, Kael foi buscar diretamente, pessoas que conhecia e que tinham tanto motivo quanto ele para não ficar paradas. Outros encontraram o navio por conta própria, atraídos pelos rumores do que estava acontecendo nos portos onde o Sculk avançava e onde uma bandeira preta começava a aparecer.</p>
+
+    <p>Hoje, as Pérolas Negras navegam entre o crime e a redenção, entre o mercenariado e a revolução. Uma faca de dois gumes que o mundo não sabe se deve temer ou agradecer.</p>
+  </section>
+
+  <!-- II — SÍMBOLO -->
+  <section>
+    <p class="section-label">II · Símbolo</p>
+    <h2>O Estandarte Negro</h2>
+
+    <div class="flag-box">
+      <div class="flag-visual">🦪</div>
+      <div>
+        <h3>A Ostra e o Anzol</h3>
+        <p>A bandeira das Pérolas Negras exibe uma <strong>ostra negra entreaberta</strong> com uma pérola ao centro, atravessada por um anzol dourado. Abaixo, duas ondas estilizadas se cruzam em forma de X.</p>
+        <p>A ostra representa o que foi forjado pelo sofrimento. O anzol, que nada neste mundo vem sem um preço, nem a liberdade. O X das ondas é um aviso: <em>esses mares têm dono.</em></p>
+        <p>Quando a bandeira é hasteada de cabeça para baixo, a tripulação está em modo de ataque sem misericórdia. É um sinal que faz portos inteiros apagarem suas luzes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- III — CAPITÃO -->
+  <section>
+    <p class="section-label">III · O Capitão</p>
+    <h2>Kael Blackwater</h2>
+
+    <div class="captain-header">
+      <div class="captain-icon">🦈</div>
+      <div>
+        <p class="captain-name">Kael "Dente do Mar" Blackwater</p>
+        <p class="captain-title">Capitão · Meio Tubarão · Fundador</p>
+        <p class="captain-quote">"Eu não navego em busca de ouro. Navego porque o que tomaram de mim ainda está lá no fundo."</p>
+      </div>
+    </div>
+
+    <p>Kael não é o tipo de líder que discursa sobre liberdade e faz o povo chorar de emoção. É o tipo que chuta a porta do tirano abaixo enquanto ainda está em chamas e depois carrega um ferido nas costas por horas sem reclamar uma vez. Nascido de sangue misto entre humano e uma linhagem antiga de tubarões marinhos, cresceu num mundo que nunca soube onde colocá-lo. Aprendeu desde cedo que o mundo responde a uma coisa: a quem não cede.</p>
+
+    <p>O que move Kael não é estratégia política nem visão de futuro. É raiva. Uma raiva fria, constante e muito bem direcionada contra o Sculk que devorou o que ele amava, e contra o <strong>Império de Valdrecht</strong> que usou sua vulnerabilidade depois disso para transformá-lo em instrumento. Ele rompeu com o Império quando uma ordem cruzou uma linha que ele não sabia que tinha até sentir ela sendo riscada. Desde então, navega sem responder a ninguém.</p>
+
+    <div class="quote-box">
+      <p>"Ele assusta. Claro que assusta. Mas eu já vi capitães que não assustam ninguém, e esses são os que te deixam para trás quando o vento vira. Kael nunca deixou ninguém para trás."</p>
+    </div>
+
+    <p>A tripulação é genuinamente amada por ele, mesmo que ele não use essa palavra. Usa ações. Entra primeiro, sai por último. E carrega consigo, em todo confronto contra o Sculk, um <strong>lança chamas</strong> e uma roupa térmica que regula o calor que seu corpo híbrido não suporta bem. É um paradoxo que ela acha ao mesmo tempo absurdo e completamente Kael: ele carrega o que o machuca porque é a única coisa que resolve.</p>
+
+    <div class="motivation-box">
+      <span class="motivation-label">Motivação Central</span>
+      Destruir o Sculk que tirou o que amava, e todo sistema que usa o caos dele como desculpa para prender ou oprimir.
+    </div>
+  </section>
+
+  <!-- IV — TRIPULAÇÃO -->
+  <section>
+    <p class="section-label">IV · A Tripulação</p>
+    <h2>Os Que Escolheram o Mar Negro</h2>
+    <p>Cada membro das Pérolas Negras carrega sua própria ferida, sua própria razão. O que os une não é lealdade cega. É um pacto silencioso de que, enquanto o Sculk existir e enquanto tiranos governarem com mãos de ferro, nenhum deles descansa.</p>
+    <p>Não há processo formal de entrada no grupo. Há uma conversa com Kael, que dura pouco e diz muito. Quem passa, fica.</p>
+
+    <div class="members-grid">
+      <div class="member-card">
+        <div class="member-accent"></div>
+        <div class="member-card-inner">
+          <div class="member-icon">👤</div>
+          <div>
+            <p class="member-role">Tripulante · Papel a Revelar</p>
+            <p class="member-placeholder">Este tripulante ainda está sendo documentado.</p>
+          </div>
+        </div>
+      </div>
+      <div class="member-card">
+        <div class="member-accent"></div>
+        <div class="member-card-inner">
+          <div class="member-icon">👤</div>
+          <div>
+            <p class="member-role">Tripulante · Papel a Revelar</p>
+            <p class="member-placeholder">Este tripulante ainda está sendo documentado.</p>
+          </div>
+        </div>
+      </div>
+      <div class="member-card">
+        <div class="member-accent"></div>
+        <div class="member-card-inner">
+          <div class="member-icon">👤</div>
+          <div>
+            <p class="member-role">Tripulante · Papel a Revelar</p>
+            <p class="member-placeholder">Este tripulante ainda está sendo documentado.</p>
+          </div>
+        </div>
+      </div>
+      <div class="member-card">
+        <div class="member-accent"></div>
+        <div class="member-card-inner">
+          <div class="member-icon">👤</div>
+          <div>
+            <p class="member-role">Tripulante · Papel a Revelar</p>
+            <p class="member-placeholder">Este tripulante ainda está sendo documentado.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- fim .page -->
+
+<!-- V — SCULK -->
+<div class="sculk-band">
+  <div class="page" style="max-width:860px;margin:0 auto;padding:0 2rem;">
+    <p class="section-label">V · O Inimigo Verdadeiro</p>
+    <h2>O <span class="sculk-text">Sculk</span> e a Grande Ameaça</h2>
+
+    <p>Para o mundo comum, o Sculk é uma praga misteriosa. Uma substância orgânica verde que se alastra por territórios, corrompendo a terra, devorando a vida e transformando os afetados em cascos vazios que se movem sem vontade própria. Reinos caíram. Continentes foram cortados ao meio.</p>
+
+    <div class="sculk-box">
+      <p>O Sculk não se alastra aleatoriamente. Ele cresce com maior velocidade em direção a <span class="sculk-text">grandes concentrações de vida</span>, como cidades, portos e florestas densas. Em algum lugar existe um <span class="sculk-text">Núcleo Primário</span>, uma fonte central de onde tudo se expande. Enquanto esse núcleo existir, cortar galhos não resolve. A raiz continua crescendo.</p>
+    </div>
+
+    <div class="sculk-tip">
+      <span class="sculk-tip-icon">🔥</span>
+      <p>
+        <span class="sculk-tip-label">O Que Funciona</span>
+        Depois de muitos confrontos e perdas, as Pérolas Negras descobriram que o Sculk não recua diante de lâminas nem de magia comum. Mas recua diante do calor. Chamas diretas destroem suas estruturas. O fogo é a única linguagem que ele entende, e por isso Kael nunca entra num confronto contra o Sculk sem o lança chamas na mão e a roupa térmica no corpo.
+      </p>
+    </div>
+
+    <p>Isso torna as Pérolas Negras algo mais do que mercenários. Cada confronto com o Sculk é uma batalha real pela sobrevivência do mundo. E a busca pelo Núcleo Primário é o horizonte que ainda não alcançaram.</p>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- VI — CÓDIGO -->
+  <section>
+    <p class="section-label">VI · O Código</p>
+    <h2>As Leis da Maré Negra</h2>
+    <p>As Pérolas Negras não são um bando de saqueadores sem regras. Possuem um código não escrito, gravado apenas na memória coletiva e na reputação conquistada a sangue.</p>
+
+    <div class="code-list">
+      <div class="code-item">
+        <span class="code-numeral">I</span>
+        <div>
+          <p class="code-title">O Saque Tem Dono</p>
+          <p class="code-desc">O que se toma de tirano, se devolve ao povo que foi tirado primeiro. A tripulação fica com o suficiente para sobreviver e operar. Nada mais.</p>
+        </div>
+      </div>
+      <div class="code-item">
+        <span class="code-numeral">II</span>
+        <div>
+          <p class="code-title">Nenhum Inocente Paga a Conta</p>
+          <p class="code-desc">Escudos humanos, reféns civis, crianças são linhas que as Pérolas Negras não cruzam. Quem cruza, deixa o navio. Em terra, se necessário.</p>
+        </div>
+      </div>
+      <div class="code-item">
+        <span class="code-numeral">III</span>
+        <div>
+          <p class="code-title">A Tripulação Vem Antes do Objetivo</p>
+          <p class="code-desc">Nenhuma missão, por mais nobre que seja, justifica abandonar um membro. Voltam todos ou não volta ninguém.</p>
+        </div>
+      </div>
+      <div class="code-item">
+        <span class="code-numeral">IV</span>
+        <div>
+          <p class="code-title">Nenhum Rei a Bordo</p>
+          <p class="code-desc">Hierarquia existe por necessidade e competência, não por nascimento ou riqueza. Qualquer decisão maior é votada.</p>
+        </div>
+      </div>
+      <div class="code-item">
+        <span class="code-numeral">V</span>
+        <div>
+          <p class="code-title">O Sculk Não Negocia</p>
+          <p class="code-desc">Quando o Sculk está presente, toda disputa interna cessa imediatamente. Inimigos mortais pegam remos juntos se preciso. O Sculk é o inimigo comum de todos.</p>
+        </div>
+      </div>
+      <div class="code-item">
+        <span class="code-numeral">VI</span>
+        <div>
+          <p class="code-title">A Verdade, Mesmo Que Doa</p>
+          <p class="code-desc">Dentro do grupo, não há mentiras toleradas. Cada um carrega suas feridas expostas. É o que os impede de se tornarem aquilo que combatem.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VII — REPUTAÇÃO -->
+  <section>
+    <p class="section-label">VII · Reputação</p>
+    <h2>Como o Mundo os Vê</h2>
+
+    <div class="rep-item">
+      <h3>Para os Impérios e Tiranos</h3>
+      <p>As Pérolas Negras são terroristas, hereges e anarquistas. Há recompensas sobre cada cabeça a bordo do Black Laboon. O nome do grupo é usado para assustar nobres em jantares e como justificativa para aumentar efetivos militares nas fronteiras.</p>
+    </div>
+    <div class="rep-item">
+      <h3>Para o Povo Comum</h3>
+      <p>São lenda. Histórias contadas em sussurros nas tavernas e cantadas em melodias proibidas. Crianças brincam de Pérolas Negras nos becos das cidades oprimidas. Há quem jure que ver a bandeira negra no horizonte foi a primeira vez em anos que sentiu algo parecido com esperança.</p>
+    </div>
+    <div class="rep-item">
+      <h3>Para Outros Mercenários</h3>
+      <p>Respeito misturado com desconcerto. São bons demais para serem idiotas, e idealistas demais para serem puramente profissionais. Alguns tentam se juntar. Poucos passam pela conversa com Kael.</p>
+    </div>
+    <div class="rep-item">
+      <h3>Para Quem Estuda o Sculk</h3>
+      <p>A única organização que leva a sério a busca pelo Núcleo Primário e que testa ativamente métodos de contenção. Alguns pesquisadores, em segredo, passam informações para o grupo.</p>
+    </div>
+  </section>
+
+  <!-- VIII — HORIZONTE -->
+  <section style="border-bottom:none;">
+    <p class="section-label">VIII · O Horizonte</p>
+    <h2>O Que Vem Depois</h2>
+
+    <div class="origin-box">
+      <p>Kael diz que não tem planos para depois. Mas a tripulação sabe que existe um mapa na cabine do capitão com um único ponto marcado: o lugar onde os registros mais antigos sugerem estar o <em>Núcleo Primário do Sculk</em>. A fonte de tudo.</p>
+    </div>
+
+    <p>Para chegar lá, precisam atravessar territórios que querem suas cabeças, oceanos infestados por criaturas corrompidas e uma verdade que ainda não está completamente clara para nenhum deles sobre o que exatamente destruir o Núcleo vai exigir.</p>
+
+    <p>Por enquanto, navegam. Confrontam o Sculk com fogo. Derrubam tiranos. E cada noite, quando o mar está quieto e as estrelas aparecem, a tripulação senta no convés do Black Laboon e lembra do que perdeu.</p>
+
+    <p>É isso que os mantém humanos. E é isso que o Sculk não consegue devorar.</p>
+
+    <div style="width:180px;height:1px;background:linear-gradient(90deg,transparent,#c9a84c,transparent);margin:3rem auto 1.5rem;"></div>
+    <div style="width:60px;height:2px;background:#7a6330;margin:0 auto;"></div>
+  </section>
+
+</div><!-- fim .page -->
+
+<footer>
+  Pérolas Negras · Black Laboon · Kael Blackwater · Desde a Noite do Véu Verde
+</footer>
+
+</body>
+</html>
